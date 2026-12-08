@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5d776ca0c4bcc349ae171b397e30b07, type: 3}
+  m_Name: PlayerMovmentStats
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovmentStats
+  max_Walk_Speed: 12.5
+  Ground_Aceleration: 5
+  Ground_Deceleration: 20
+  Air_Aceleration: 5
+  Air_Deceleration: 5
+  max_Run_Speed: 20
+  GroundLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  GroundDetection_Ray_lenght: 0.02
+  HeadDetection_Ray_Lenght: 0.02
+  Head_With: 0.75
+  Jump_Height: 3
+  JumpHeight_CompensationFactor: 1.0529789
+  Time_Till_JumpApex: 0.16
+  Gavity_onRelease_Multiplayer: 1.12
+  Max_Fall_Speed: 20
+  number_of_Jumps_allowed: 2
+  Time_For_Upwards_Cancel: 0.026308408
+  ApexThreshold: 0.89014477
+  ApexHangTime: 0.037111856
+  JumpBufferTime: 0.11094895
+  Jump_Coyote_Time: 0.09590453
+  Debug_Show_isGrounded_Box: 0
+  Debug_Show_HeadBump_Box: 0
+  show_Walk_Jump_Arc: 0
+  show_Run_Jump_Arc: 0
+  stop_On_collision: 1
+  Draw_Right: 1
+  arcResolution: 20
+  Visualization_Steps: 90
