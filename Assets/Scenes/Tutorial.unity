@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 6518898}
   - component: {fileID: 6518897}
   - component: {fileID: 6518899}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -511,6 +511,7 @@ MonoBehaviour:
   move_Stats: {fileID: 11400000, guid: 3199e4544f185b54a9a12fa6c5cda130, type: 2}
   feet_Col: {fileID: 360240443}
   body_Col: {fileID: 1783216219}
+  transformationManager: {fileID: 379214470}
 --- !u!50 &379214467
 Rigidbody2D:
   serializedVersion: 5
@@ -1379,7 +1380,7 @@ Transform:
   m_GameObject: {fileID: 1532504705}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.3, y: -2.2, z: 0}
+  m_LocalPosition: {x: 7.32, y: 3.8, z: 0}
   m_LocalScale: {x: 1.1761372, y: 4.233889, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

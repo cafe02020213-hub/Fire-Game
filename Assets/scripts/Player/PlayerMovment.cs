@@ -1,3 +1,4 @@
+using System;
 using NUnit.Framework;
 using Unity.Collections;
 using Unity.Mathematics;
@@ -82,6 +83,9 @@ public class PlayerMovment : MonoBehaviour
     private float dash_Fast_Fall_Time;
     private float dash_Fast_Fall_Release_Speed;
 
+    //variables de transformacio(esto solo es para el juego de phantom si quiero reutilizar el script sera mejor que borre esto)
+
+    public TransformationManager transformationManager;
     private void Awake()
     {
         is_Facing_Right = true;
@@ -94,6 +98,7 @@ public class PlayerMovment : MonoBehaviour
         LandCheck();
         WallSlideCheck();
         WallJumpCeck();
+        DashChecks();
     }
 
     private void FixedUpdate()
@@ -103,6 +108,7 @@ public class PlayerMovment : MonoBehaviour
         Fall();
         WallSlide();
         WallJump();
+        Dash();
 
         if (isGrounded)
         {
@@ -433,7 +439,7 @@ public class PlayerMovment : MonoBehaviour
 
     private void WallSlideCheck()
     {
-        if (is_Touching_Wall && !isGrounded && !is_Dashing)
+        if (is_Touching_Wall && !isGrounded && !is_Dashing && move_Stats.can_Wall_Slide)
         {
             if(VerticalVelocity < 0f && !is_Wall_Sliding)
             {
@@ -515,7 +521,7 @@ public class PlayerMovment : MonoBehaviour
             }
         }
 
-        if(InputManager.JumpWasPressed && wall_Jump_Post_Buffer_Time > 0f)
+        if(InputManager.JumpWasPressed && wall_Jump_Post_Buffer_Time > 0f && move_Stats.Can_Wall_Jump)
         {
             InitiateWallJump(); 
         }
@@ -661,6 +667,149 @@ public class PlayerMovment : MonoBehaviour
     #endregion
 
     #region Dash
+    private void DashChecks()
+    {
+        if(InputManager.second_Ability_Was_Pressed && move_Stats.can_Dash) // si lo quiero reutilizar tengo que quitar el transformation manager por que es solo para phantom
+        {
+            // ground Dash
+            if(isGrounded && Dash_onGround_Timer < 0 && !is_Dashing)
+            {
+                InitiateDash();
+            }
+
+            //air Dash
+            else if(!isGrounded && !is_Dashing && number_of_Dashes_used < move_Stats.Number_Of_Dashes)
+            {
+                isAir_dashing = true;
+                InitiateDash();
+
+                //aqui nos aseguramos de no quitarles jumps si salen del wall slide con un Dash
+                if(wall_Jump_Post_Buffer_Time > 0f)
+                {
+                    number_of_jumps_used--;
+                    if(number_of_jumps_used < 0f)
+                    {
+                        number_of_jumps_used = 0;
+                    }
+                }
+            }
+        }
+    }
+    private void InitiateDash()
+    {
+        dashDirection = InputManager.Movement;
+
+        Vector2 closestDirection = Vector2.zero;
+        float minDistance = Vector2.Distance(dashDirection , move_Stats.DashDirections[0]);
+
+        for( int i = 0; i < move_Stats.DashDirections.Length; i++)
+        {
+            if(dashDirection == move_Stats.DashDirections[i]) 
+            {
+                closestDirection = dashDirection;
+                break;
+            }
+
+            float Distance = Vector2.Distance(dashDirection, move_Stats.DashDirections[i]);
+
+            //check if the direction is diagonal to aplly a bias
+            bool isdiagonal = (Mathf.Abs(move_Stats.DashDirections[i].x) == 1 && Mathf.Abs(move_Stats.DashDirections[i].y) ==1);
+            if (isdiagonal)
+            {
+                Distance -= move_Stats.Dash_Diagonal_bias;
+            }
+            else if(Distance < minDistance)
+            {
+                minDistance = Distance;
+                closestDirection = move_Stats.DashDirections[i];
+            }
+        }
+
+        //direction with no Input or in low mode(phantom proyect)
+        if(closestDirection == Vector2.zero || transformationManager.isLow ) //el transform manager solo jala en phantom
+        {
+            if (is_Facing_Right)
+            {
+                closestDirection = Vector2.right;
+            }
+            else
+            {
+                closestDirection = Vector2.left;
+            }
+        }
+
+        dashDirection = closestDirection;
+        number_of_Dashes_used++;
+        is_Dashing = true;
+        dash_Timer = 0f;
+        Dash_onGround_Timer = move_Stats.Time_Btw_Dashes_OnGround;
+
+        resetJumpsValues();
+        resetWallJumpValues();
+        stopWallSlide();
+    }
+    private void Dash()
+    {
+        if (is_Dashing)
+        {
+            //stop dash after the timer
+            dash_Timer += Time.fixedDeltaTime;
+            if(dash_Timer >= move_Stats.Dash_Time)
+            {
+                if (isGrounded)
+                {
+                    ResetDashes();
+                }
+
+                isAir_dashing = false;
+                is_Dashing = false;
+
+                if(!isJumping && !is_wall_jumping)
+                {
+                    dash_Fast_Fall_Time = 0f;
+                    dash_Fast_Fall_Release_Speed = VerticalVelocity;
+
+                    if (!isGrounded)
+                    {
+                        is_Dash_Fast_Falling = true;
+                    }
+                }
+                return;
+            }
+            HorizontalVelocity = move_Stats.DashSpeed *dashDirection.x;
+
+            if(dashDirection.y !=0f || isAir_dashing)
+            {
+                VerticalVelocity = move_Stats.DashSpeed *dashDirection.y;
+            }
+        }
+
+        //Handle Dash Cut Time
+        else if (is_Dash_Fast_Falling)
+        {
+            if(VerticalVelocity > 0f)
+            {
+                if(dash_Fast_Fall_Time < move_Stats.Dash_Time_For_Upwards_Cancel)
+                {
+                    VerticalVelocity = Mathf.Lerp(dash_Fast_Fall_Release_Speed,0f,(dash_Fast_Fall_Time / move_Stats.Dash_Time_For_Upwards_Cancel));
+                }
+                else if(dash_Fast_Fall_Time >= move_Stats.Dash_Time_For_Upwards_Cancel)
+                {
+                    VerticalVelocity += move_Stats.Gravity *move_Stats.Dash_Gravity_On_Release_Multiplier *Time.fixedDeltaTime;
+                }
+
+                dash_Fast_Fall_Time += Time.fixedDeltaTime;
+            }
+
+            else
+            {
+                VerticalVelocity += move_Stats.Gravity * move_Stats.Dash_Gravity_On_Release_Multiplier * Time.fixedDeltaTime;
+            }
+        }
+
+    }
+
+
     private void Reset_Dash_Values()
     {
         is_Dash_Fast_Falling = false;
@@ -830,6 +979,11 @@ public class PlayerMovment : MonoBehaviour
         if (!Should_Apply_Post_Wall_Jump_buffer())
         {
             wall_Jump_Post_Buffer_Time -= Time.deltaTime;
+        }
+        //Dash timer
+        if (isGrounded)
+        {
+            Dash_onGround_Timer -=Time.deltaTime;
         }
     }
     #endregion

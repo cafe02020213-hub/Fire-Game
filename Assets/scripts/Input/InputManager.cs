@@ -10,13 +10,16 @@ public class InputManager : MonoBehaviour
     public static bool isJumping;
     public static bool JumpWasReleased;
     public static bool isRuning;
-
-
+    public static bool first_Ability_Was_Pressed;
+    public static bool second_Ability_Was_Pressed;
+    
     public  bool isUp;
     public  bool isDown;
     private InputAction move;
     private  InputAction jump;
     private InputAction run;
+    private InputAction firstAbility;
+     private InputAction secondAbility;
 
     private InputAction transform;
 
@@ -28,6 +31,8 @@ public class InputManager : MonoBehaviour
         jump = PlayerInput.actions["Jump"];
         run = PlayerInput.actions["Run"];
         transform = PlayerInput.actions["transform"];
+        firstAbility = PlayerInput.actions["firstAbi"]; 
+        secondAbility = PlayerInput.actions["secondAbi"]; 
 
     }
     private void Update()
@@ -41,6 +46,9 @@ public class InputManager : MonoBehaviour
         JumpWasReleased = jump.WasReleasedThisFrame();
 
         isRuning = run.IsPressed();
+
+        first_Ability_Was_Pressed = firstAbility.WasPressedThisFrame();
+        second_Ability_Was_Pressed = secondAbility.WasPressedThisFrame();
 
 
         if(transformValue >= 1)

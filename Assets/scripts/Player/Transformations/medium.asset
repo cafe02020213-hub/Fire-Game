@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c5d776ca0c4bcc349ae171b397e30b07, type: 3}
   m_Name: medium
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovmentStats
+  Movethreshold: 0.25
   max_Walk_Speed: 15
   Ground_Aceleration: 3.6
-  Ground_Deceleration: 20
+  Ground_Deceleration: 30.7
   Air_Aceleration: 5
   Air_Deceleration: 5
   max_Run_Speed: 15
@@ -37,9 +38,31 @@ MonoBehaviour:
   Jump_Coyote_Time: 0.1
   Debug_Show_isGrounded_Box: 0
   Debug_Show_HeadBump_Box: 0
+  Debug_show_Wall_hitbox: 0
   show_Walk_Jump_Arc: 0
   show_Run_Jump_Arc: 0
   stop_On_collision: 0
   Draw_Right: 0
   arcResolution: 20
   Visualization_Steps: 90
+  Can_Wall_Jump: 1
+  reset_Jumps_On_Wall_slide: 1
+  Wall_Jump_Aceleration: 5
+  Wall_Jump_Deceleration: 5
+  Wall_Jump_Direction: {x: -20, y: 6}
+  Wall_Jump_Post_Buffer_Time: 0.125
+  Wall_Jump_Gravity_On_Release_Multiplier: 1
+  Wall_Detection_Ray_Lenght: 0.125
+  Wall_Detection_Ray_Heigh_Multiplaier: 0.9
+  can_Wall_Slide: 1
+  Wall_Slide_Speed: 5
+  Wall_Slide_deceleration_speed: 50
+  can_Dash: 1
+  Dash_Time: 0.06
+  DashSpeed: 40
+  Time_Btw_Dashes_OnGround: 0.932
+  Reset_Dash_On_Wall_Slide: 1
+  Number_Of_Dashes: 1
+  Dash_Diagonal_bias: 0.4
+  Dash_Gravity_On_Release_Multiplier: 1
+  Dash_Time_For_Upwards_Cancel: 0.027

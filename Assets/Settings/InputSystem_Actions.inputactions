@@ -45,6 +45,26 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "firstAbi",
+                    "type": "Button",
+                    "id": "51ae0581-9d53-4b0b-8392-b0beebeb9021",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "secondAbi",
+                    "type": "Button",
+                    "id": "8c405c86-f0a5-406a-b31f-fac4abfe4ada",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -254,6 +274,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "transform",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6081402e-c407-4ab2-8579-9bf8788278b5",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "firstAbi",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1f0aef25-b5f3-4c07-9aa8-51852c50c68b",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "secondAbi",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
