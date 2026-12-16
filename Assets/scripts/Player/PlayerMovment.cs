@@ -1,9 +1,11 @@
 using NUnit.Framework;
+using Unity.Collections;
 using Unity.Mathematics;
 using Unity.Mathematics.Geometry;
 using UnityEditor.ShaderGraph;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.iOS;
 
 public class PlayerMovment : MonoBehaviour
 {
@@ -15,14 +17,19 @@ public class PlayerMovment : MonoBehaviour
     private Rigidbody2D rb;
 
     //Variables de movimiento
-    private Vector2 move_Velocity;
+    public float HorizontalVelocity{get; private set;}
     private bool is_Facing_Right;
 
     //variables de deteccion de collisiones
     private RaycastHit2D ground_Hit;
     private RaycastHit2D head_hit;
+
+    private RaycastHit2D wall_Hit;
+    private RaycastHit2D Last_Wall_Hit;
     private bool isGrounded;
     private bool bumped_head;
+    private bool is_Touching_Wall;
+
 
     //variables jump
     public float VerticalVelocity {get;private set;}
@@ -45,6 +52,36 @@ public class PlayerMovment : MonoBehaviour
     //coyote time vars
     private float coyote_Timer;
 
+    //wall slide vars
+    private  bool is_Wall_Sliding;
+    private bool is_Wall_Slide_Falling;
+
+    //Wall jump Vars
+    private bool use_Wall_Jump_Move_Stats;
+    private bool is_wall_jumping;
+    private float wall_Jump_Time;
+    private bool is_Wall_Jump_Fast_Falling;
+    private bool is_Wall_Jump_Falling;
+    private float wallJump_Fast_Fall_Time;
+    private float wall_Jump_Fast_Fall_Release_Speed;
+
+    private float wall_Jump_Post_Buffer_Time;
+
+    private float wall_Jump_Apex_Point;
+    private float Time_Past_Wall_Jump_Apex_Threshold;
+    private bool is_past_Wall_Jump_Apex_Threshold;
+
+    //Dash vars
+    private bool is_Dashing;
+    private bool isAir_dashing;
+    private float dash_Timer;
+    private float Dash_onGround_Timer;
+    private int number_of_Dashes_used;
+    private  Vector2 dashDirection;
+    private bool is_Dash_Fast_Falling;
+    private float dash_Fast_Fall_Time;
+    private float dash_Fast_Fall_Release_Speed;
+
     private void Awake()
     {
         is_Facing_Right = true;
@@ -54,8 +91,55 @@ public class PlayerMovment : MonoBehaviour
     {
         CountTimers();
         JumpChecks();
+        LandCheck();
+        WallSlideCheck();
+        WallJumpCeck();
     }
 
+    private void FixedUpdate()
+    {
+        CollisionChecks();
+        Jump();
+        Fall();
+        WallSlide();
+        WallJump();
+
+        if (isGrounded)
+        {
+            Move(move_Stats.Ground_Aceleration,move_Stats.Ground_Deceleration,InputManager.Movement);
+        }
+        else
+        {
+            //wall jumping
+            if (use_Wall_Jump_Move_Stats)
+            {
+                Move(move_Stats.Wall_Jump_Aceleration, move_Stats.Wall_Jump_Deceleration,InputManager.Movement);
+            }
+            //air borne
+            else
+            {
+                Move(move_Stats.Air_Aceleration,move_Stats.Air_Deceleration,InputManager.Movement);
+            }
+        }
+   
+        ApplyVelocity();
+    }
+    
+    private void ApplyVelocity()
+    {
+        //clamp fall speed
+        if (!is_Dashing)
+        {
+            VerticalVelocity = Mathf.Clamp(VerticalVelocity, -move_Stats.Max_Fall_Speed,50f);
+        }
+
+        else
+        {
+            VerticalVelocity = Mathf.Clamp(VerticalVelocity,-50f, 50f);
+        }
+     
+            rb.linearVelocity = new Vector2(HorizontalVelocity,VerticalVelocity);
+    }
     private void OnDrawGizmos()
     {
         if (move_Stats.show_Walk_Jump_Arc)
@@ -69,44 +153,72 @@ public class PlayerMovment : MonoBehaviour
         }
     }
 
-    private void FixedUpdate()
+    #region Land/Fall
+    private void LandCheck()
     {
-        CollisionChecks();
-        Jump();
-        if (isGrounded)
+         //Landed
+       if((isJumping || is_Falling || is_Wall_Jump_Falling ||is_wall_jumping || is_Wall_Slide_Falling || is_Wall_Sliding || is_Dash_Fast_Falling ) && isGrounded && VerticalVelocity <= 0f)
         {
-            Move(move_Stats.Ground_Aceleration,move_Stats.Ground_Deceleration,InputManager.Movement);
+           resetJumpsValues();
+           stopWallSlide();
+           resetWallJumpValues();
+           ResetDashes(); 
+
+           number_of_jumps_used = 0;
+
+           if(is_Dash_Fast_Falling && isGrounded)
+            {
+                Reset_Dash_Values();
+                return;
+            }
+
+            Reset_Dash_Values();
+
+            VerticalVelocity = Physics2D.gravity.y;
         }
-        else
+   
+    }
+    
+    private void Fall()
+    {
+        //Normal Gravity
+        if(!isGrounded && !isJumping &&!is_Wall_Sliding && !is_wall_jumping && !is_Dashing && !is_Dash_Fast_Falling)
         {
-            Move(move_Stats.Air_Aceleration,move_Stats.Air_Deceleration,InputManager.Movement);
+            if (!is_Falling)
+            {
+                is_Falling = true;
+            }
+                VerticalVelocity += move_Stats.Gravity * Time.fixedDeltaTime;
         }
     }
+   
+   #endregion
+
     #region Movment
 
     private void Move( float aceleration, float deceleration, Vector2 moveInput)
     {
-        TurnCheck(moveInput);
-
-        if(moveInput != Vector2.zero) //checamos si se quiere mover
+        if (!is_Dashing)
         {
-            Vector2 targetVelocity = Vector2.zero;
-            if (InputManager.isRuning)
+            if(Mathf.Abs(moveInput.x) >= move_Stats.Movethreshold) //checamos si se quiere mover
             {
-                targetVelocity = new Vector2(moveInput.x, 0f) * move_Stats.max_Run_Speed;
-            }
-            else{
-                targetVelocity = new Vector2(moveInput.x,0f) * move_Stats.max_Walk_Speed;
-            }
+                TurnCheck(moveInput);
+                float targetVelocity = 0f;
+                if (InputManager.isRuning)
+                {
+                    targetVelocity = moveInput.x * move_Stats.max_Run_Speed;
+                }
+                else{
+                    targetVelocity = moveInput.x * move_Stats.max_Walk_Speed;
+                }
 
-            move_Velocity = Vector2.Lerp(move_Velocity, targetVelocity, aceleration * Time.fixedDeltaTime);
-            rb.linearVelocity = new Vector2(move_Velocity.x,rb.linearVelocityY);
-        }
-      
-        else if(moveInput == Vector2.zero)
-        {
-            move_Velocity = Vector2.Lerp(move_Velocity,Vector2.zero,deceleration * Time.fixedDeltaTime);
-            rb.linearVelocity = new Vector2(move_Velocity.x, rb.linearVelocityY);
+                HorizontalVelocity = Mathf.Lerp(HorizontalVelocity, targetVelocity, aceleration * Time.fixedDeltaTime);
+            }
+        
+            else if(Mathf.Abs(moveInput.x) < move_Stats.Movethreshold)
+            {
+                HorizontalVelocity = Mathf.Lerp(HorizontalVelocity,0f,deceleration * Time.fixedDeltaTime);
+            }
         }
     }
     
@@ -141,11 +253,28 @@ public class PlayerMovment : MonoBehaviour
 
     #region  Jump
     
+    private void resetJumpsValues()
+    {
+         isJumping = false;
+         is_Falling = false;
+         is_Fast_Falling = false;
+         fast_Fall_time = 0f;
+         isPast_Apex_Threshold = false; 
+    }
     private void JumpChecks()
     {
         //jumped pressed
         if(InputManager.JumpWasPressed)
         {
+            if(is_Wall_Slide_Falling && wall_Jump_Post_Buffer_Time >= 0f)
+            {
+                return;
+            }
+            else if(is_Wall_Sliding || (is_Touching_Wall && !isGrounded))
+            {
+                return;
+            }
+
          jump_Buffer_Timer = move_Stats.JumpBufferTime;
          jump_Released_During_Buffer = false;
         }
@@ -188,29 +317,22 @@ public class PlayerMovment : MonoBehaviour
         }
 
         //double jump
-        else if(jump_Buffer_Timer > 0f && isJumping && number_of_jumps_used < move_Stats.number_of_Jumps_allowed)
+        else if(jump_Buffer_Timer > 0f && (isJumping || is_wall_jumping || is_Wall_Slide_Falling || isAir_dashing || is_Dash_Fast_Falling) && !is_Touching_Wall && number_of_jumps_used < move_Stats.number_of_Jumps_allowed)
         {
             is_Fast_Falling = false;
             InitiateJump(1);
+
+            if (is_Dash_Fast_Falling)
+            {
+                is_Dash_Fast_Falling = false;
+            }
         }
 
         // air jump after coyote
-        else if (jump_Buffer_Timer > 0f && is_Falling && number_of_jumps_used < move_Stats.number_of_Jumps_allowed -1)
+        else if (jump_Buffer_Timer > 0f && is_Falling && !is_Wall_Slide_Falling && number_of_jumps_used < move_Stats.number_of_Jumps_allowed -1)
         {
             InitiateJump(2);
             is_Fast_Falling = false;
-        }
-    
-       if((isJumping || is_Falling) && isGrounded && VerticalVelocity <= 0f)
-        {
-            isJumping = false;
-            is_Falling = false;
-            is_Fast_Falling = false;
-            fast_Fall_time = 0f;
-            isPast_Apex_Threshold = false;
-            number_of_jumps_used = 0;
-
-            VerticalVelocity = Physics2D.gravity.y;
         }
     }
 
@@ -220,6 +342,8 @@ public class PlayerMovment : MonoBehaviour
         {
             isJumping = true;
         }
+        
+        resetWallJumpValues();
 
         jump_Buffer_Timer = 0f;
         number_of_jumps_used += _number_of_jumps_used;
@@ -263,7 +387,7 @@ public class PlayerMovment : MonoBehaviour
                     }
                 }
                 //gravedad al acender sin apex treshold
-                else
+                else if(!is_Fast_Falling)
                 {
                     VerticalVelocity += move_Stats.Gravity *Time.fixedDeltaTime;
                     if (isPast_Apex_Threshold)
@@ -300,18 +424,251 @@ public class PlayerMovment : MonoBehaviour
             fast_Fall_time += Time.fixedDeltaTime;
         }
 
-        //Normal Gravity
-        if(!isGrounded && !isJumping)
+        
+           
+    }
+    #endregion
+
+    #region  Wall slide
+
+    private void WallSlideCheck()
+    {
+        if (is_Touching_Wall && !isGrounded && !is_Dashing)
         {
-            if (!is_Falling)
+            if(VerticalVelocity < 0f && !is_Wall_Sliding)
             {
-                is_Falling = true;
+                resetJumpsValues();
+                resetWallJumpValues();
+                Reset_Dash_Values();
+                if (move_Stats.Reset_Dash_On_Wall_Slide)
+                {
+                    number_of_Dashes_used = 0;
+                }
+                is_Wall_Slide_Falling = false;
+                is_Wall_Sliding = true;
+
+                if (move_Stats.reset_Jumps_On_Wall_slide)
+                {
+                    number_of_jumps_used = 0;
+                }
             }
-                VerticalVelocity += move_Stats.Gravity * Time.fixedDeltaTime;
         }
-            //clamp fall speed
-            VerticalVelocity = Mathf.Clamp(VerticalVelocity, -move_Stats.Max_Fall_Speed,50f);
-            rb.linearVelocity = new Vector2(rb.linearVelocityX,VerticalVelocity);
+        else if(is_Wall_Sliding && !is_Touching_Wall && !isGrounded && !is_Wall_Slide_Falling)
+        {
+            is_Wall_Slide_Falling = true;
+            stopWallSlide();
+        }
+        else
+        {
+            stopWallSlide();
+        }
+    }
+
+    private void stopWallSlide()
+    {
+        if (is_Wall_Sliding)
+        {
+            number_of_jumps_used++;
+
+            is_Wall_Sliding = false;
+        }
+    }
+
+    private void WallSlide()
+    {
+        if (is_Wall_Sliding)
+        {
+            VerticalVelocity = Mathf.Lerp(VerticalVelocity, -move_Stats.Wall_Slide_Speed, move_Stats.Wall_Slide_deceleration_speed *Time.fixedDeltaTime);
+        }
+    }
+
+
+    #endregion
+    
+    #region  Wall Jump
+
+    private void WallJumpCeck()
+    {
+        if (Should_Apply_Post_Wall_Jump_buffer())
+        {
+            wall_Jump_Post_Buffer_Time = move_Stats.Wall_Jump_Post_Buffer_Time;
+        }
+
+        //wall jump fast falling
+        if(InputManager.JumpWasReleased && !is_Wall_Sliding && !is_Touching_Wall && is_wall_jumping)
+        {
+            if(VerticalVelocity > 0f)
+            {
+                if (is_past_Wall_Jump_Apex_Threshold)
+                {
+                    is_past_Wall_Jump_Apex_Threshold = false;
+                    is_Wall_Jump_Fast_Falling = true;
+                    wallJump_Fast_Fall_Time = move_Stats.Time_For_Upwards_Cancel;
+
+                    VerticalVelocity = 0f;
+                }
+                else
+                {
+                    is_Wall_Jump_Fast_Falling = true;
+                    wall_Jump_Fast_Fall_Release_Speed = VerticalVelocity;
+                }
+            }
+        }
+
+        if(InputManager.JumpWasPressed && wall_Jump_Post_Buffer_Time > 0f)
+        {
+            InitiateWallJump(); 
+        }
+    }
+
+    private void InitiateWallJump()
+    {
+        if (!is_wall_jumping)
+        {
+            is_wall_jumping = true;
+            use_Wall_Jump_Move_Stats = true;
+        }
+
+        stopWallSlide();
+        resetJumpsValues();
+        wall_Jump_Time = 0f;
+
+        VerticalVelocity = move_Stats.Initial_Wall_Jump_Velocity;
+
+        int direction_multiplaier = 0;
+        Vector2 hitPoint = Last_Wall_Hit.collider.ClosestPoint(body_Col.bounds.center);
+
+        if(hitPoint.x > transform.position.x)
+        {
+            direction_multiplaier =-1;
+        }
+        else
+        {
+            direction_multiplaier =1;
+        }
+
+        HorizontalVelocity = Mathf.Abs(move_Stats.Wall_Jump_Direction.x) * direction_multiplaier;
+    }
+    private void WallJump()
+    {// aplicamos wall jump gravity
+        if (is_wall_jumping)
+        {
+            //tiempo para quietar los wall jump controls
+            wall_Jump_Time += Time.fixedDeltaTime;
+            if(wall_Jump_Time > move_Stats.Time_Till_JumpApex)
+            {
+                use_Wall_Jump_Move_Stats = false;
+            }
+            
+            //hit head
+            if(bumped_head)
+            {
+                is_Wall_Jump_Fast_Falling = true;
+                use_Wall_Jump_Move_Stats = false;
+            }
+
+            //gravedad al decender
+            if(VerticalVelocity >= 0f)
+            {
+                //Apex Controls
+                wall_Jump_Apex_Point = Mathf.InverseLerp(move_Stats.Wall_Jump_Direction.y,0f,VerticalVelocity);
+
+                if(wall_Jump_Apex_Point > move_Stats.ApexThreshold)
+                {
+                    if (!isPast_Apex_Threshold)
+                    {
+                        is_past_Wall_Jump_Apex_Threshold = true;
+                        Time_Past_Wall_Jump_Apex_Threshold = 0f;
+                    }
+
+                    if (is_past_Wall_Jump_Apex_Threshold)
+                    {
+                        Time_Past_Wall_Jump_Apex_Threshold += Time.fixedDeltaTime;
+                        if(Time_Past_Apex_Threshold < move_Stats.ApexHangTime)
+                        {
+                            VerticalVelocity = 0f;
+                        }
+                        else
+                        {
+                            VerticalVelocity = -0.01f;
+                        }
+                    }
+                }
+             //Gravity in Ascending but not past apex threshold
+             else if(!is_Wall_Jump_Fast_Falling)
+                {
+                    VerticalVelocity += move_Stats.Wall_Jump_Gravity * Time.fixedDeltaTime;
+
+                    if (is_past_Wall_Jump_Apex_Threshold)
+                    {
+                        is_past_Wall_Jump_Apex_Threshold = false;
+                    }
+                }
+            }
+            //Gravity on decending
+            else if (!is_Wall_Jump_Fast_Falling)
+            {
+                VerticalVelocity += move_Stats.Wall_Jump_Gravity * Time.fixedDeltaTime;
+            }
+
+            else if(VerticalVelocity < 0f)
+            {
+                if (!is_Wall_Jump_Falling)
+                {
+                    is_Wall_Jump_Falling = true;
+                }
+            }
+        }
+        //Handle wall jump cut time
+        if (is_Wall_Jump_Fast_Falling)
+        {
+            if(wallJump_Fast_Fall_Time >= move_Stats.Time_For_Upwards_Cancel)
+            {
+                VerticalVelocity +=  move_Stats.Wall_Jump_Gravity * move_Stats.Wall_Jump_Gravity_On_Release_Multiplier * Time.fixedDeltaTime;
+            }
+            else if(wallJump_Fast_Fall_Time < move_Stats.Time_For_Upwards_Cancel)
+            {
+                VerticalVelocity = Mathf.Lerp(wall_Jump_Fast_Fall_Release_Speed,0f, (wallJump_Fast_Fall_Time / move_Stats.Time_For_Upwards_Cancel));
+            }
+            wallJump_Fast_Fall_Time += Time.fixedDeltaTime;
+        }
+    }
+
+    private bool Should_Apply_Post_Wall_Jump_buffer()
+    {
+        if(!isGrounded && (is_Touching_Wall || is_Wall_Sliding))
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    private void resetWallJumpValues()
+    {
+        is_Wall_Slide_Falling = false;
+        use_Wall_Jump_Move_Stats = false;
+        is_wall_jumping = false;
+        is_Wall_Jump_Fast_Falling = false;
+        is_Wall_Jump_Falling = false;
+        is_past_Wall_Jump_Apex_Threshold = false;
+
+        wallJump_Fast_Fall_Time = 0f;
+        wall_Jump_Time = 0f;
+    }
+    #endregion
+
+    #region Dash
+    private void Reset_Dash_Values()
+    {
+        is_Dash_Fast_Falling = false;
+        Dash_onGround_Timer = -0.01f;
+    }
+    private void ResetDashes()
+    {
+        number_of_Dashes_used = 0;
     }
     #endregion
 
@@ -369,7 +726,7 @@ public class PlayerMovment : MonoBehaviour
             bumped_head = false;
         }
 
-         #region  debug Visualization
+        #region  debug Visualization
         if (move_Stats.Debug_Show_HeadBump_Box)
         {
             float Head_With = move_Stats.Head_With;
@@ -391,10 +748,65 @@ public class PlayerMovment : MonoBehaviour
         }
         #endregion
     }  
+
+    private void isTouchingWall()
+    {
+        float origin_End_Point = 0f;
+        if (is_Facing_Right)
+        {
+            origin_End_Point = body_Col.bounds.max.x;
+        }
+        else
+        {
+            origin_End_Point = body_Col.bounds.min.x;
+        }
+    
+        float adjustedHeigh = body_Col.bounds.size.y * move_Stats.Wall_Detection_Ray_Heigh_Multiplaier;
+
+        Vector2 boxCastOrigin = new Vector2(origin_End_Point, body_Col.bounds.center.y);
+        Vector2 boxCastSize = new Vector2(move_Stats.Wall_Detection_Ray_Lenght, adjustedHeigh);
+
+        wall_Hit = Physics2D.BoxCast(boxCastOrigin,boxCastSize,0f, transform.right, move_Stats.Wall_Detection_Ray_Lenght, move_Stats.GroundLayer);
+        if(wall_Hit.collider != null)
+        {
+            Last_Wall_Hit = wall_Hit;
+            is_Touching_Wall = true;
+        }
+        else
+        {
+            is_Touching_Wall = false;
+        }
+
+        #region Debug Visualization
+        if (move_Stats.Debug_show_Wall_hitbox)
+        {
+            Color rayColor;
+            if (is_Touching_Wall)
+            {
+                rayColor = Color.green;
+            }
+            else
+            {
+                rayColor = Color.red;
+            }
+
+            Vector2 boxBottomLeft = new Vector2(boxCastOrigin.x - boxCastSize.x / 2, boxCastOrigin.y - boxCastSize.y / 2);
+            Vector2 boxBottomRight = new Vector2(boxCastOrigin.x + boxCastSize.x / 2, boxCastSize.y - boxCastOrigin.y / 2);
+            Vector2 boxTopLeft = new Vector2(boxCastOrigin.x - boxCastSize.x /2, boxCastOrigin.y + boxCastSize.y/2);
+            Vector2 boxTopRight = new(boxCastOrigin.x +boxCastSize.x/ 2, boxCastOrigin.y + boxCastSize.y /2);
+
+            Debug.DrawLine(boxBottomLeft, boxBottomRight, rayColor);
+            Debug.DrawLine(boxBottomRight, boxTopRight, rayColor);
+            Debug.DrawLine(boxTopRight, boxTopLeft, rayColor);
+            Debug.DrawLine(boxTopLeft, boxBottomLeft, rayColor); 
+        #endregion
+        }
+    }
     private void CollisionChecks()
     {
         GroundCheck();
         BumpedHead();
+        isTouchingWall();
     }
 
     #endregion
@@ -402,8 +814,10 @@ public class PlayerMovment : MonoBehaviour
     #region  Timers
     private void CountTimers()
     {
+        //Jump buffer
         jump_Buffer_Timer -= Time.deltaTime;
 
+        //jump coyote time
         if (!isGrounded)
         {
             coyote_Timer -= Time.deltaTime;
@@ -411,6 +825,11 @@ public class PlayerMovment : MonoBehaviour
         else
         {
             coyote_Timer = move_Stats.Jump_Coyote_Time;
+        }
+        //wall jump buffer time
+        if (!Should_Apply_Post_Wall_Jump_buffer())
+        {
+            wall_Jump_Post_Buffer_Time -= Time.deltaTime;
         }
     }
     #endregion
