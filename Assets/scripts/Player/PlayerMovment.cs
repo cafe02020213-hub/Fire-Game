@@ -14,6 +14,7 @@ public class PlayerMovment : MonoBehaviour
     public PlayerMovmentStats move_Stats;
     [SerializeField] private Collider2D feet_Col;
     [SerializeField] private Collider2D body_Col;
+    [SerializeField] private Animator animator;
 
     private Rigidbody2D rb;
 
@@ -27,7 +28,7 @@ public class PlayerMovment : MonoBehaviour
 
     private RaycastHit2D wall_Hit;
     private RaycastHit2D Last_Wall_Hit;
-    private bool isGrounded;
+    public bool isGrounded;
     private bool bumped_head;
     private bool is_Touching_Wall;
 
@@ -71,6 +72,8 @@ public class PlayerMovment : MonoBehaviour
     private float wall_Jump_Apex_Point;
     private float Time_Past_Wall_Jump_Apex_Threshold;
     private bool is_past_Wall_Jump_Apex_Threshold;
+
+    public float time_afterJumping = 0;
 
     //Dash vars
     private bool is_Dashing;
@@ -206,8 +209,10 @@ public class PlayerMovment : MonoBehaviour
     {
         if (!is_Dashing)
         {
+           
             if(Mathf.Abs(moveInput.x) >= move_Stats.Movethreshold) //checamos si se quiere mover
             {
+                animator.SetBool("isMoving", true);
                 TurnCheck(moveInput);
                 float targetVelocity = 0f;
                 if (InputManager.isRuning)
@@ -224,6 +229,7 @@ public class PlayerMovment : MonoBehaviour
             else if(Mathf.Abs(moveInput.x) < move_Stats.Movethreshold)
             {
                 HorizontalVelocity = Mathf.Lerp(HorizontalVelocity,0f,deceleration * Time.fixedDeltaTime);
+                animator.SetBool("isMoving", false);
             }
         }
     }
@@ -272,6 +278,7 @@ public class PlayerMovment : MonoBehaviour
         //jumped pressed
         if(InputManager.JumpWasPressed)
         {
+            animator.SetBool("isJumping", true);
             if(is_Wall_Slide_Falling && wall_Jump_Post_Buffer_Time >= 0f)
             {
                 return;
@@ -317,6 +324,7 @@ public class PlayerMovment : MonoBehaviour
 
             if (jump_Released_During_Buffer)
             {
+                animator.SetBool("isJumping", true);
                 is_Fast_Falling = true;
                 fast_Fall_Release_Speed = VerticalVelocity;
             }
@@ -325,6 +333,7 @@ public class PlayerMovment : MonoBehaviour
         //double jump
         else if(jump_Buffer_Timer > 0f && (isJumping || is_wall_jumping || is_Wall_Slide_Falling || isAir_dashing || is_Dash_Fast_Falling) && !is_Touching_Wall && number_of_jumps_used < move_Stats.number_of_Jumps_allowed)
         {
+            animator.SetBool("isJumping", true);
             is_Fast_Falling = false;
             InitiateJump(1);
 
@@ -337,13 +346,15 @@ public class PlayerMovment : MonoBehaviour
         // air jump after coyote
         else if (jump_Buffer_Timer > 0f && is_Falling && !is_Wall_Slide_Falling && number_of_jumps_used < move_Stats.number_of_Jumps_allowed -1)
         {
+             animator.SetBool("isJumping", true);
             InitiateJump(2);
             is_Fast_Falling = false;
         }
     }
 
-    private void InitiateJump(int _number_of_jumps_used)
+    public void InitiateJump(int _number_of_jumps_used)
     {
+        animator.SetBool("isJumping", true);
         if (!isJumping)
         {
             isJumping = true;
@@ -669,8 +680,9 @@ public class PlayerMovment : MonoBehaviour
     #region Dash
     private void DashChecks()
     {
-        if(InputManager.second_Ability_Was_Pressed && move_Stats.can_Dash) // si lo quiero reutilizar tengo que quitar el transformation manager por que es solo para phantom
+        if(InputManager.first_Ability_Was_Pressed && move_Stats.can_Dash) // si lo quiero reutilizar tengo que quitar el transformation manager por que es solo para phantom
         {
+           
             // ground Dash
             if(isGrounded && Dash_onGround_Timer < 0 && !is_Dashing)
             {
@@ -697,6 +709,14 @@ public class PlayerMovment : MonoBehaviour
     }
     private void InitiateDash()
     {
+        if (transformationManager.isLow)
+        {
+            animator.SetBool("isRolling", true);  
+        }
+        else
+        {
+            animator.SetBool("isDashing", true);           
+        }
         dashDirection = InputManager.Movement;
 
         Vector2 closestDirection = Vector2.zero;
@@ -717,12 +737,14 @@ public class PlayerMovment : MonoBehaviour
             if (isdiagonal)
             {
                 Distance -= move_Stats.Dash_Diagonal_bias;
+               print(isdiagonal);
             }
             else if(Distance < minDistance)
             {
                 minDistance = Distance;
                 closestDirection = move_Stats.DashDirections[i];
             }
+            
         }
 
         //direction with no Input or in low mode(phantom proyect)
@@ -756,6 +778,8 @@ public class PlayerMovment : MonoBehaviour
             dash_Timer += Time.fixedDeltaTime;
             if(dash_Timer >= move_Stats.Dash_Time)
             {
+                animator.SetBool("isDashing", false);
+                animator.SetBool("isRolling", false);  
                 if (isGrounded)
                 {
                     ResetDashes();
@@ -832,6 +856,11 @@ public class PlayerMovment : MonoBehaviour
         if(ground_Hit.collider != null)
         {
             isGrounded = true;
+
+            if (time_afterJumping > 0.2)
+            {
+                animator.SetBool("isJumping", false);
+            }
         }
         else
         {
@@ -920,10 +949,13 @@ public class PlayerMovment : MonoBehaviour
         {
             Last_Wall_Hit = wall_Hit;
             is_Touching_Wall = true;
+            animator.SetBool("isJumping", false);
+            animator.SetBool("isWallsliding", true);
         }
         else
         {
             is_Touching_Wall = false;
+             animator.SetBool("isWallsliding", false);
         }
 
         #region Debug Visualization
@@ -984,7 +1016,14 @@ public class PlayerMovment : MonoBehaviour
         if (isGrounded)
         {
             Dash_onGround_Timer -=Time.deltaTime;
+            time_afterJumping = 0;
         }
+
+        else
+        {
+            time_afterJumping += Time.deltaTime;
+        }
+   
     }
     #endregion
 

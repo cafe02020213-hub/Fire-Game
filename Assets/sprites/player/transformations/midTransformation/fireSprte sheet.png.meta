@@ -1,0 +1,786 @@
+fileFormatVersion: 2
+guid: 22911f901bafd3c4da0ca17234ba41d3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4642108699836858923
+    second: fireSprte sheet_0
+  - first:
+      213: -129099504828996323
+    second: fireSprte sheet_1
+  - first:
+      213: -8911464255988901221
+    second: fireSprte sheet_2
+  - first:
+      213: 6498550753184818206
+    second: fireSprte sheet_3
+  - first:
+      213: -2858404533396728681
+    second: fireSprte sheet_4
+  - first:
+      213: 878122849720023241
+    second: fireSprte sheet_5
+  - first:
+      213: 4291719712629052505
+    second: fireSprte sheet_6
+  - first:
+      213: -5100385814868758137
+    second: fireSprte sheet_7
+  - first:
+      213: -3274703928503379220
+    second: fireSprte sheet_8
+  - first:
+      213: -3093887698274437725
+    second: fireSprte sheet_9
+  - first:
+      213: 3428673149313174399
+    second: fireSprte sheet_10
+  - first:
+      213: -3289738452050687036
+    second: fireSprte sheet_11
+  - first:
+      213: -2793049954304551722
+    second: fireSprte sheet_12
+  - first:
+      213: 2038567382865186364
+    second: fireSprte sheet_13
+  - first:
+      213: 6558863234413516983
+    second: fireSprte sheet_14
+  - first:
+      213: -2273393148566557835
+    second: fireSprte sheet_15
+  - first:
+      213: 3324345631476302827
+    second: fireSprte sheet_16
+  - first:
+      213: 6366862758799782287
+    second: fireSprte sheet_17
+  - first:
+      213: 2278675031181727388
+    second: fireSprte sheet_18
+  - first:
+      213: 45377667314842041
+    second: fireSprte sheet_19
+  - first:
+      213: 8564984777221224423
+    second: fireSprte sheet_20
+  - first:
+      213: 2362191297292284419
+    second: fireSprte sheet_21
+  - first:
+      213: 7671715026311065482
+    second: fireSprte sheet_22
+  - first:
+      213: 1532408581101011668
+    second: fireSprte sheet_23
+  - first:
+      213: 1498739860269837925
+    second: fireSprte sheet_24
+  - first:
+      213: 4336082495713189903
+    second: fireSprte sheet_25
+  - first:
+      213: -9051066987234369924
+    second: fireSprte sheet_26
+  - first:
+      213: 1525497044258984271
+    second: fireSprte sheet_27
+  - first:
+      213: 7708803892155391470
+    second: fireSprte sheet_28
+  - first:
+      213: 8613328578649308482
+    second: fireSprte sheet_29
+  - first:
+      213: -7246280453735297716
+    second: fireSprte sheet_30
+  - first:
+      213: -2022554508272988317
+    second: fireSprte sheet_31
+  - first:
+      213: -7348113686831753025
+    second: fireSprte sheet_32
+  - first:
+      213: 3039564370283538950
+    second: fireSprte sheet_33
+  - first:
+      213: -8349686122870066000
+    second: fireSprte sheet_34
+  - first:
+      213: -6077218524473991735
+    second: fireSprte sheet_35
+  - first:
+      213: 7189552315844255766
+    second: fireSprte sheet_36
+  - first:
+      213: 5480366993211712445
+    second: fireSprte sheet_37
+  - first:
+      213: -5585105981633180986
+    second: fireSprte sheet_38
+  - first:
+      213: -117772131486195191
+    second: fireSprte sheet_39
+  - first:
+      213: -7689091354032425236
+    second: fireSprte sheet_40
+  - first:
+      213: -752566760291972601
+    second: fireSprte sheet_41
+  - first:
+      213: 3599943434535047689
+    second: fireSprte sheet_42
+  - first:
+      213: -7803874565668986354
+    second: fireSprte sheet_43
+  - first:
+      213: -1169106194553922052
+    second: fireSprte sheet_44
+  - first:
+      213: -649723130406766377
+    second: fireSprte sheet_45
+  - first:
+      213: -1536656894549865651
+    second: fireSprte sheet_46
+  - first:
+      213: 7538721139428841828
+    second: fireSprte sheet_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 250
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fireSprte sheet_0
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 3109
+        width: 190
+        height: 326
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd39718bbae39fb0800000000000000
+      internalID: -4642108699836858923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_1
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 3107
+        width: 197
+        height: 322
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d152df13fa8553ef0800000000000000
+      internalID: -129099504828996323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_2
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 3119
+        width: 191
+        height: 278
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ad031697e145480800000000000000
+      internalID: -8911464255988901221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_3
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 3118
+        width: 187
+        height: 319
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e14ad6eaa7d7f2a50800000000000000
+      internalID: 6498550753184818206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1442
+        y: 3115
+        width: 199
+        height: 294
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 794958aa838e458d0800000000000000
+      internalID: -2858404533396728681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_5
+      rect:
+        serializedVersion: 2
+        x: 1867
+        y: 3247
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c837be4418bf2c00800000000000000
+      internalID: 878122849720023241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_21
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 3069
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30230ae287038c020800000000000000
+      internalID: 2362191297292284419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_22
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 2762
+        width: 175
+        height: 245
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f2c418b28677a60800000000000000
+      internalID: 7671715026311065482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_24
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 2756
+        width: 202
+        height: 234
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e2a1656f79cc410800000000000000
+      internalID: 1498739860269837925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_25
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 2756
+        width: 184
+        height: 229
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0026c96e0cdc2c30800000000000000
+      internalID: 4336082495713189903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_26
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 2756
+        width: 183
+        height: 224
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7e51ab9786246280800000000000000
+      internalID: -9051066987234369924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_36
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 2489
+        width: 132
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610ebf74dbb66c360800000000000000
+      internalID: 7189552315844255766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_37
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 2484
+        width: 134
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3e82d7ebc2e0c40800000000000000
+      internalID: 5480366993211712445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_38
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 2487
+        width: 134
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ca48db63b7bd72b0800000000000000
+      internalID: -5585105981633180986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_39
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 2496
+        width: 136
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9022352ded69d5ef0800000000000000
+      internalID: -117772131486195191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_40
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 2420
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce6be5de62cda4590800000000000000
+      internalID: -7689091354032425236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_41
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 2149
+        width: 120
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ac70fc4885e85f0800000000000000
+      internalID: -752566760291972601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_42
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 2157
+        width: 83
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90216fafa7195f130800000000000000
+      internalID: 3599943434535047689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_43
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 2160
+        width: 98
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e022891ed6113b390800000000000000
+      internalID: -7803874565668986354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_44
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 2173
+        width: 115
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfd97e83c1086cfe0800000000000000
+      internalID: -1169106194553922052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fireSprte sheet_45
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 1560
+        width: 215
+        height: 309
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d8ffb95148bbf6f0800000000000000
+      internalID: -649723130406766377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cc5b01502e9c2c54a8440bed4c8549da
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fireSprte sheet_0: -4642108699836858923
+      fireSprte sheet_1: -129099504828996323
+      fireSprte sheet_10: 3428673149313174399
+      fireSprte sheet_11: -3289738452050687036
+      fireSprte sheet_12: -2793049954304551722
+      fireSprte sheet_13: 2038567382865186364
+      fireSprte sheet_14: 6558863234413516983
+      fireSprte sheet_15: -2273393148566557835
+      fireSprte sheet_16: 3324345631476302827
+      fireSprte sheet_17: 6366862758799782287
+      fireSprte sheet_18: 2278675031181727388
+      fireSprte sheet_19: 45377667314842041
+      fireSprte sheet_2: -8911464255988901221
+      fireSprte sheet_20: 8564984777221224423
+      fireSprte sheet_21: 2362191297292284419
+      fireSprte sheet_22: 7671715026311065482
+      fireSprte sheet_23: 1532408581101011668
+      fireSprte sheet_24: 1498739860269837925
+      fireSprte sheet_25: 4336082495713189903
+      fireSprte sheet_26: -9051066987234369924
+      fireSprte sheet_27: 1525497044258984271
+      fireSprte sheet_28: 7708803892155391470
+      fireSprte sheet_29: 8613328578649308482
+      fireSprte sheet_3: 6498550753184818206
+      fireSprte sheet_30: -7246280453735297716
+      fireSprte sheet_31: -2022554508272988317
+      fireSprte sheet_32: -7348113686831753025
+      fireSprte sheet_33: 3039564370283538950
+      fireSprte sheet_34: -8349686122870066000
+      fireSprte sheet_35: -6077218524473991735
+      fireSprte sheet_36: 7189552315844255766
+      fireSprte sheet_37: 5480366993211712445
+      fireSprte sheet_38: -5585105981633180986
+      fireSprte sheet_39: -117772131486195191
+      fireSprte sheet_4: -2858404533396728681
+      fireSprte sheet_40: -7689091354032425236
+      fireSprte sheet_41: -752566760291972601
+      fireSprte sheet_42: 3599943434535047689
+      fireSprte sheet_43: -7803874565668986354
+      fireSprte sheet_44: -1169106194553922052
+      fireSprte sheet_45: -649723130406766377
+      fireSprte sheet_46: -1536656894549865651
+      fireSprte sheet_47: 7538721139428841828
+      fireSprte sheet_5: 878122849720023241
+      fireSprte sheet_6: 4291719712629052505
+      fireSprte sheet_7: -5100385814868758137
+      fireSprte sheet_8: -3274703928503379220
+      fireSprte sheet_9: -3093887698274437725
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,280 @@
+fileFormatVersion: 2
+guid: d806e7607d887024e89614d84131385a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1046517626687457529
+    second: run fireball_0
+  - first:
+      213: 7537341937605491706
+    second: run fireball_1
+  - first:
+      213: -2463335491818720362
+    second: run fireball_2
+  - first:
+      213: 2556636723416174423
+    second: run fireball_3
+  - first:
+      213: 3115997359442528420
+    second: run fireball_4
+  - first:
+      213: -5050250182121652891
+    second: run fireball_5
+  - first:
+      213: -2748601595106462009
+    second: run fireball_6
+  - first:
+      213: 296535426291124296
+    second: run fireball_7
+  - first:
+      213: 5345550311023269625
+    second: run fireball_8
+  - first:
+      213: 800261960377734092
+    second: run fireball_9
+  - first:
+      213: -6300250285322448729
+    second: run fireball_10
+  - first:
+      213: 4626917845114435482
+    second: run fireball_11
+  - first:
+      213: -1671683688736783160
+    second: run fireball_12
+  - first:
+      213: -6344988041609474532
+    second: run fireball_13
+  - first:
+      213: -3637461190492996465
+    second: run fireball_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 250
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: run fireball_2
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 2777
+        width: 212
+        height: 230
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6937887eb6970ddd0800000000000000
+      internalID: -2463335491818720362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run fireball_5
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 2772
+        width: 237
+        height: 221
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56d79cb7738e9e9b0800000000000000
+      internalID: -5050250182121652891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run fireball_6
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 2768
+        width: 209
+        height: 216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c67b9679610bd9d0800000000000000
+      internalID: -2748601595106462009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: run fireball_7
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 2766
+        width: 183
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 848c66b26618d1400800000000000000
+      internalID: 296535426291124296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2ecfa29228b5ec649ba7f1fb46706592
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      run fireball_0: 1046517626687457529
+      run fireball_1: 7537341937605491706
+      run fireball_10: -6300250285322448729
+      run fireball_11: 4626917845114435482
+      run fireball_12: -1671683688736783160
+      run fireball_13: -6344988041609474532
+      run fireball_14: -3637461190492996465
+      run fireball_2: -2463335491818720362
+      run fireball_3: 2556636723416174423
+      run fireball_4: 3115997359442528420
+      run fireball_5: -5050250182121652891
+      run fireball_6: -2748601595106462009
+      run fireball_7: 296535426291124296
+      run fireball_8: 5345550311023269625
+      run fireball_9: 800261960377734092
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -280,7 +280,7 @@
                 {
                     "name": "",
                     "id": "6081402e-c407-4ab2-8579-9bf8788278b5",
-                    "path": "<Keyboard>/q",
+                    "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -291,7 +291,7 @@
                 {
                     "name": "",
                     "id": "1f0aef25-b5f3-4c07-9aa8-51852c50c68b",
-                    "path": "<Keyboard>/e",
+                    "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

@@ -1,0 +1,556 @@
+fileFormatVersion: 2
+guid: 5a6924b85aa525144b3dd99bfa111a23
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1589276508351536813
+    second: coalSprite sheet_0
+  - first:
+      213: 6051097019453113551
+    second: coalSprite sheet_1
+  - first:
+      213: -1762283126924672921
+    second: coalSprite sheet_2
+  - first:
+      213: 2651604964701046970
+    second: coalSprite sheet_3
+  - first:
+      213: -7316194551791162274
+    second: coalSprite sheet_4
+  - first:
+      213: 2017916059333917918
+    second: coalSprite sheet_5
+  - first:
+      213: 1495349821780518082
+    second: coalSprite sheet_6
+  - first:
+      213: 4511469038092047082
+    second: coalSprite sheet_7
+  - first:
+      213: 8883900357419016774
+    second: coalSprite sheet_8
+  - first:
+      213: -1534554134256700436
+    second: coalSprite sheet_9
+  - first:
+      213: 2794127741456311878
+    second: coalSprite sheet_10
+  - first:
+      213: -7823152580594581870
+    second: coalSprite sheet_11
+  - first:
+      213: -830364601474805049
+    second: coalSprite sheet_12
+  - first:
+      213: 4736080666785943207
+    second: coalSprite sheet_13
+  - first:
+      213: -2443086142558756478
+    second: coalSprite sheet_14
+  - first:
+      213: -1717823836700481431
+    second: coalSprite sheet_15
+  - first:
+      213: 3818737050413181351
+    second: coalSprite sheet_16
+  - first:
+      213: 5071716562817890989
+    second: coalSprite sheet_17
+  - first:
+      213: -7190861969843580044
+    second: coalSprite sheet_18
+  - first:
+      213: -1607408462790054597
+    second: coalSprite sheet_19
+  - first:
+      213: -3471294438335394672
+    second: coalSprite sheet_20
+  - first:
+      213: -1285491094849906109
+    second: coalSprite sheet_21
+  - first:
+      213: 7510558286775697034
+    second: coalSprite sheet_22
+  - first:
+      213: -5475748573019333326
+    second: coalSprite sheet_23
+  - first:
+      213: -6111505780818650587
+    second: coalSprite sheet_24
+  - first:
+      213: 8303814540328936151
+    second: coalSprite sheet_25
+  - first:
+      213: 1601614632912443601
+    second: coalSprite sheet_26
+  - first:
+      213: 6523726411569615705
+    second: coalSprite sheet_27
+  - first:
+      213: 6303222022515227107
+    second: coalSprite sheet_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: coalSprite sheet_0
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 2987
+        width: 241
+        height: 390
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dae9a22609e3e0610800000000000000
+      internalID: 1589276508351536813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_4
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 2987
+        width: 241
+        height: 363
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5ce6d861d7a77a90800000000000000
+      internalID: -7316194551791162274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_5
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 2986
+        width: 241
+        height: 364
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edc772fe6f3110c10800000000000000
+      internalID: 2017916059333917918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_6
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 2986
+        width: 241
+        height: 331
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4eb2e7dbc80c410800000000000000
+      internalID: 1495349821780518082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_8
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 2461
+        width: 241
+        height: 391
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6422def5e44f94b70800000000000000
+      internalID: 8883900357419016774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_12
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 2464
+        width: 252
+        height: 344
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c2190f5bc3f974f0800000000000000
+      internalID: -830364601474805049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_14
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 2454
+        width: 246
+        height: 388
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2812b1de81a681ed0800000000000000
+      internalID: -2443086142558756478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_15
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 2415
+        width: 241
+        height: 426
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 968e4ca62501928e0800000000000000
+      internalID: -1717823836700481431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_16
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 2087
+        width: 227
+        height: 260
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a920846d11eef430800000000000000
+      internalID: 3818737050413181351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_17
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 1601
+        width: 241
+        height: 400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daab930c75b526640800000000000000
+      internalID: 5071716562817890989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_21
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 1606
+        width: 243
+        height: 380
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a1b89f8a4092ee0800000000000000
+      internalID: -1285491094849906109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_22
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1594
+        width: 241
+        height: 382
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8eb12c18fcda3860800000000000000
+      internalID: 7510558286775697034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_25
+      rect:
+        serializedVersion: 2
+        x: 962
+        y: 1609
+        width: 257
+        height: 344
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d2a70534531d3370800000000000000
+      internalID: 8303814540328936151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: coalSprite sheet_26
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 1062
+        width: 262
+        height: 351
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d850ddd5041a3610800000000000000
+      internalID: 1601614632912443601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 23528a905d4994c4395715329bd36493
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      coalSprite sheet_0: 1589276508351536813
+      coalSprite sheet_1: 6051097019453113551
+      coalSprite sheet_10: 2794127741456311878
+      coalSprite sheet_11: -7823152580594581870
+      coalSprite sheet_12: -830364601474805049
+      coalSprite sheet_13: 4736080666785943207
+      coalSprite sheet_14: -2443086142558756478
+      coalSprite sheet_15: -1717823836700481431
+      coalSprite sheet_16: 3818737050413181351
+      coalSprite sheet_17: 5071716562817890989
+      coalSprite sheet_18: -7190861969843580044
+      coalSprite sheet_19: -1607408462790054597
+      coalSprite sheet_2: -1762283126924672921
+      coalSprite sheet_20: -3471294438335394672
+      coalSprite sheet_21: -1285491094849906109
+      coalSprite sheet_22: 7510558286775697034
+      coalSprite sheet_23: -5475748573019333326
+      coalSprite sheet_24: -6111505780818650587
+      coalSprite sheet_25: 8303814540328936151
+      coalSprite sheet_26: 1601614632912443601
+      coalSprite sheet_27: 6523726411569615705
+      coalSprite sheet_28: 6303222022515227107
+      coalSprite sheet_3: 2651604964701046970
+      coalSprite sheet_4: -7316194551791162274
+      coalSprite sheet_5: 2017916059333917918
+      coalSprite sheet_6: 1495349821780518082
+      coalSprite sheet_7: 4511469038092047082
+      coalSprite sheet_8: 8883900357419016774
+      coalSprite sheet_9: -1534554134256700436
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
