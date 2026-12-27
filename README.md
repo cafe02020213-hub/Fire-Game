@@ -11,12 +11,12 @@ Para hacer este proyecto use unity como motor, vs code, como editor de codigo y 
 para juegar solo necesitas abrir este link: 	[Link](https://ricky565056.itch.io/fire-up)
 y lo podras correr en el navegador, es importante aclarar que solo se puede jugar en teclado y que tienen que abrirlo en pantalla completa para jugarlo bien
 
-## Como huego?
-los controles son:
-WASD para moverse
-espacio para saltar
-m1 primera habilidad
-m2 segunda habilidad
+## Como juego?
+los controles son:<br>
+WASD para moverse<br>
+espacio para saltar<br>
+m1 primera habilidad<br>
+m2 segunda habilidad<br>
 y con la ruedita cambias de forma
 
 ## Use IA?
