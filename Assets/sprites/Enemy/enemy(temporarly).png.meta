@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 454f89ceba094da4a8671e2d55500383
+guid: b6c6b6622a79ea147a572f8616fd3c47
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1158746870500968560
-    second: fire wall sprite sheet_0
+      213: -1364563208647850908
+    second: enemy(temporarly)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 600
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fire wall sprite sheet_0
+      name: enemy(temporarly)_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 2480
-        height: 3508
+        x: 810
+        y: 1629
+        width: 694
+        height: 599
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 097b13f4cdd4befe0800000000000000
-      internalID: -1158746870500968560
+      spriteID: 4644af2ddf8101de0800000000000000
+      internalID: -1364563208647850908
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fire wall sprite sheet_0: -1158746870500968560
+      enemy(temporarly)_0: -1364563208647850908
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

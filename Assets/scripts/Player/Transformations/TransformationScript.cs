@@ -19,6 +19,7 @@ public class TransformationScript : MonoBehaviour
     public Vector2 lastDirection;
     [SerializeField] private Animator animator;
 
+
     public readonly Vector2[] InputDirections = new Vector2[]{
         new Vector2(0,0), //Nothing
         new Vector2(1,0), //Right
@@ -58,10 +59,14 @@ public class TransformationScript : MonoBehaviour
     [SerializeField] private float attackRange;
     [SerializeField] private LayerMask attackableLayer;
 
- 
+    public int Damage;
+    
 
     //long atack var
     private bool canDoLongAtack = true;
+    public GameObject projectileprefab;
+     private float LongAtackcooldown;
+    public float LongAtackStartCooldown;
 
      void Update()
     {
@@ -225,12 +230,16 @@ public class TransformationScript : MonoBehaviour
     {
         animator.SetBool("isFireball", true);    
         canDoLongAtack = false;
-        Invoke("LongAtack", 0.1f);
+        Invoke("LongAtack", 1f);
+     
+
+        Instantiate(projectileprefab,sideAtack.position,transform.rotation);
     }
 
     private void LongAtack()
     {
-          animator.SetBool("isFireball", false);    
+          animator.SetBool("isFireball", false);   
+    
     }
     #endregion
 
@@ -280,9 +289,9 @@ public class TransformationScript : MonoBehaviour
         //creating the atack area
         Collider2D[] enemiesToDamage = Physics2D.OverlapCircleAll(actualAtackTransform.position, attackRange ,attackableLayer);
         
-        for(int i = 0; i < enemiesToDamage.Length; i++)
+        foreach (Collider2D enemyGameObject in enemiesToDamage)
         {
-            print("enemy attacked");
+            enemyGameObject.GetComponent <EnemyCiontroller>().TakeDamage(Damage);
         }
         Invoke("StopAnimations",0.3f);
     }
@@ -318,6 +327,15 @@ public class TransformationScript : MonoBehaviour
         {
             timebtwAtacks = startTimebtwAttacks;
             canAtack = true;
+        }
+        if(!canDoLongAtack && LongAtackcooldown > 0)
+        {
+            LongAtackcooldown -=Time.deltaTime;
+        }
+         else if(LongAtackcooldown <= 0f)
+        {
+            LongAtackcooldown = LongAtackStartCooldown;
+            canDoLongAtack = true;
         }
     }
     #endregion
